@@ -70,3 +70,9 @@ For a live check send a question and then ask a follow-up. Reload the saved chat
 ## Optional Groq fallback
 
 Create a key at https://console.groq.com/keys and set GROQ_API_KEY in .env. Selecting Groq/GPT-OSS 20B directly skips Hugging Face. With the key configured, Hugging Face HTTP 402 or 429 before the first chunk automatically sends the question, recent history and instructions to Groq. Leave the key empty to disable fallback. Groq account limits apply. The assistant label identifies the provider.
+
+## Render deployment
+
+[Deploy to Render](https://render.com/deploy?repo=https://github.com/subhit-coder/chatbot)
+
+The free Docker service builds the frontend and serves it through FastAPI. Enter GROQ_API_KEY and a unique APP_PASSWORD (at least 16 random ASCII characters) in Render. Sign in over HTTPS with username admin. Only the health check is public. Free instance storage is ephemeral, so chat history can disappear on restart or redeploy. No local .env or database is included.

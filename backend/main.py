@@ -10,8 +10,31 @@ from .database import Chat, read, save, engine
 from .model import MODELS, SetupError
 from .schemas import Rename, RequestBody
 from .service import generate
+import os
+import secrets
+from fastapi.security import HTTPBasic
+from fastapi.responses import Response
 
 app = FastAPI(title="ConversaAI")
+password = os.getenv("APP_PASSWORD")
+if os.getenv("REQUIRE_LOGIN") == "1" and not (password and len(password) >= 16):
+    raise RuntimeError("Set APP_PASSWORD with at least 16 characters.")
+
+if password:
+    basic = HTTPBasic(auto_error=False)
+
+    @app.middleware("http")
+    async def private_access(request: Request, call_next):
+        if request.url.path != "/api/health":
+            try:
+                credentials = await basic(request)
+            except HTTPException:
+                credentials = None
+            if not credentials or credentials.username != "admin" or not secrets.compare_digest(
+                credentials.password.encode(), password.encode()
+            ):
+                return Response(status_code=401, headers={"WWW-Authenticate": 'Basic realm="ConversaAI"'})
+        return await call_next(request)
 
 @app.get("/api/health")
 def health():

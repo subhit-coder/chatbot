@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!backend/
+!backend/*.py
+!src/
+!src/**
+!index.html
+!vite.config.mjs
+!package*.json
+**/__pycache__/

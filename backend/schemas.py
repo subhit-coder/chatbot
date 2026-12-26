@@ -1,5 +1,6 @@
 from typing import Literal, TypedDict, NotRequired
 from pydantic import BaseModel, Field, ConfigDict
+from .model import MODELS
 
 class ChatResponse(BaseModel):
     model_config = ConfigDict(extra="forbid")
@@ -24,7 +25,7 @@ class RequestBody(BaseModel):
     message: str = Field(default="", max_length=12000)
     mode: Literal["Chat","Code","Summary","Interview","JSON"] = "Chat"
     instructions: str = Field(default="", max_length=2000)
-    model: str = "Qwen/Qwen3-32B"
+    model: str = MODELS[0]
     temperature: float = Field(default=.4, ge=0, le=1)
     max_tokens: int = Field(default=1024, ge=64, le=4096)
     regenerate: bool = False

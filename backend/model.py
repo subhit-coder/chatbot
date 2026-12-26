@@ -48,6 +48,8 @@ def build_chat(model=MODEL) -> ChatHuggingFace:
 
 GROQ = "Groq/GPT-OSS 20B"
 MODELS.append(GROQ)
+if getenv("GROQ_ONLY") == "1":
+    MODELS = [GROQ]
 
 def build_groq():
     from langchain_groq import ChatGroq
